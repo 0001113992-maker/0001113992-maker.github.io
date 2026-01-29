@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Gestão de Segurança QR Code</title>
+    <style>
+        /* Estilos Gerais do Site (Mantidos) */
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; color: #333; line-height: 1.6; background-color: #f9f9f9; }
+        header { background: #004080; color: white; padding: 1rem 5%; display: flex; justify-content: space-between; align-items: center; }
+        .hero { background: linear-gradient(rgba(0,64,128,0.8), rgba(0,64,128,0.8)), url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&q=80&w=1000') center/cover; color: white; padding: 80px 5%; text-align: center; }
+        .hero h1 { font-size: 2.5rem; margin-bottom: 20px; }
+        .container { padding: 50px 10%; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 40px; }
+        .card { border: 1px solid #ddd; padding: 25px; border-radius: 8px; transition: 0.3s; box-shadow: 0 4px 6px rgba(0,0,0,0.1); background: white; }
+        .card:hover { transform: translateY(-5px); border-color: #004080; }
+        .card h3 { color: #004080; }
+        .highlight { background: #f4f7f6; padding: 40px 10%; border-left: 5px solid #004080; margin: 20px 0; }
+        footer { background: #333; color: white; text-align: center; padding: 20px; }
+        .btn { background: #ffcc00; color: #333; padding: 12px 25px; text-decoration: none; font-weight: bold; border-radius: 5px; cursor: pointer; border: none; font-size: 1rem;}
+        
+        /* --- NOVO CSS ESPECÍFICO PARA O FORMULÁRIO (Estilo Idêntico às Imagens) --- */
+        .form-wrapper {
+            background: white;
+            max-width: 640px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 5px solid #004080; /* Detalhe visual comum em forms corporativos */
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .required {
+            color: #d93025;
+            margin-left: 4px;
+        }
+
+        .form-subtext {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+            box-sizing: border-box; /* Garante que padding não aumente a largura */
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: #004080;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(0,64,128,0.2);
+        }
+
+        /* Estilo para Radio Buttons */
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 8px;
+            cursor: pointer;
+        }
+
+        /* Estilo área de upload */
+        .file-upload-area {
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            padding: 40px;
+            text-align: center;
+            background-color: #f8f9fa;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .file-upload-area:hover {
+            background-color: #e9ecef;
+            border-color: #004080;
+        }
+
+        .upload-icon {
+            font-size: 40px;
+            color: #004080;
+            margin-bottom: 10px;
+        }
+
+        .upload-text {
+            color: #004080;
+            font-weight: bold;
+        }
+
+        /* Botão de Enviar do Formulário (Azul conforme imagem) */
+        .btn-submit {
+            background-color: #2a56c8;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #1c3b8c;
+        }
+
+        .checkbox-container {
+            display: flex;
+            align-items: center;
+            margin: 20px 0;
+        }
+        
+        .checkbox-container input {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo"><strong>SegurançaDigital</strong></div>
+</header>
+
+<section class="hero">
+    <h1>RDI - SENAI </h1>
+    <p>Canal direto para registro imediato de desvios de organização e segurança.</p>
+    <br><br>
+    <a href="#registro-desvio" class="btn">Registrar Desvio Agora</a>
+</section>
+
+<div class="container" id="solucao">
+    <h2>Como funciona?</h2>
+    <p>Nossa solução utiliza QR Codes estrategicamente posicionados. Ao identificar uma condição insegura, qualquer usuário pode agir instantaneamente.</p>
+    
+    <div class="grid">
+        <div class="card">
+            <h3>Escaneamento Rápido</h3>
+            <p>Identificou um piso escorregadio ou ferramenta fora do lugar? Aponte a câmera do celular e acesse o formulário imediato.</p>
+        </div>
+        <div class="card">
+            <h3>Prevenção Ativa</h3>
+            <p>Reduza riscos ocupacionais como quedas e colisões através de uma resposta rápida da equipe de manutenção.</p>
+        </div>
+        <div class="card">
+            <h3>Cultura Participativa</h3>
+            <p>Envolva alunos e colaboradores na vigilância da unidade, garantindo a integridade física de todos.</p>
+        </div>
+        <div class="card">
+            <h3>Solução Imediata</h3>
+            <p>Se for algo simples de resolver, como ajustar algum cabo, algum tipo de limpeza ou alguma troca física básica, você mesmo registra o problema e soluciona.</p>
+        </div>
+        <div class="card">
+            <h3>Solução Técnica</h3>
+            <p>Se o problema envolver risco de segurança, seja ela elétrica, mecânica ou até mesmo altura, você deve listar que deseja que um técnico verifique.</p>
+        </div>
+    </div>
+</div>
+
+<div class="highlight">
+    <h2>Objetivo Principal</h2>
+    <p>“Elevar o padrão de segurança de todos os ocupantes da unidade através de uma resposta rápida e digital, promovendo um ambiente de trabalho e estudo mais seguro e organizado.”</p>
+</div>
+
+<div id="registro-desvio" style="background-color: #eef1f5; padding: 60px 10%;">
+    <div style="text-align: center; margin-bottom: 30px;">
+        <h2 style="color: #004080;">Risco de incidente (RDI)</h2>
+        <p>Preencha os dados abaixo conforme identificado.</p>
+    </div>
+
+    <div class="form-wrapper">
+        <form action="#" method="POST" enctype="multipart/form-data">
+            
+            <div class="form-group">
+                <label class="form-label">Informe a data que o RDI foi identificado: <span class="required">*</span></label>
+                <input type="date" class="form-control" name="data_desvio" value="" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione o horário aproximado em que o RDI foi identificado: <span class="required">*</span></label>
+                <input type="time" class="form-control" name="hora_desvio" value="" required>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Responsável emissor do RDI <span class="required">*</span></label>
+                <span class="form-subtext">Campo editável, inclua novas opções e prossiga.</span>
+                <select class="form-control" name="empresa">
+                    <option value="SENAI" selected> SENAI</option>
+                    <option value="Sesi">Sesi</option>
+                    <option value="Aluno">Aluno</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione o número de sua matrícula SENAI: <span class="required">*</span></label>
+                <input type="number" class="form-control" name="matricula" value="" placeholder="Digite ou selecione">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Escala do responsável pelo registro: <span class="required">*</span></label>
+                <span class="form-subtext">Selecione a escala responsável pelo registro.</span>
+                <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="escala" value="Manhã"> Manhã</label>
+                    <label class="radio-option"><input type="radio" name="escala" value="Tarde"> Tarde</label>
+                    <label class="radio-option"><input type="radio" name="escala" value="Noite"> Noite</label>
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Classe do desvio <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="classe" value="SEGURANCA"> SEGURANÇA</label>
+                    <label class="radio-option"><input type="radio" name="classe" value="SAUDE"> SAÚDE</label>
+                    <label class="radio-option"><input type="radio" name="classe" value="MEIO AMBIENTE"> MEIO AMBIENTE</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione o ambiente: <span class="required">*</span></label>
+                <span class="form-subtext">Deve ser selecionado o(s) site(s) referente(s) à gerência selecionada.</span>
+                <select class="form-control" name="site">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="SITE 1">Laboratório Mecânico</option>
+                    <option value="SITE 2">Laboratório de Elétrica</option>
+                    <option value="SITE 3">Pátio</option>
+                    <option value="SITE 4">Sala de Informática</option>
+                     <option value="SITE 5">Lanchonete</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione ou informe o local mais próximo do qual foi identificado o RDI: <span class="required">*</span></label>
+                <span class="form-subtext">Campo editável, inclua novas opções e prossiga.</span>
+                <select class="form-control" name="local_tag">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="AREA_DE_CARGA">Biblioteca</option>
+                    <option value="OFICINA">Oficina Mecânica</option>
+                    <option value="OFICINA">Auditório</option>
+                    <option value="OFICINA">Corredor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Descreva detalhadamente o que foi identificado como RDI: <span class="required">*</span></label>
+                <textarea class="form-control" name="descricao" rows="4"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Este registro é um "Ver e Agir"? <span class="required">*</span></label>
+                <span class="form-subtext">SIM: se foi tratado imediatamente. <br>NÃO: se precisa de um prazo para conclusão.</span>
+                <div class="radio-group" style="flex-direction: column; gap: 10px;">
+                    <label class="radio-option"><input type="radio" name="ver_agir" value="SIM"> SIM - Resolução Imediata</label>
+                    <label class="radio-option"><input type="radio" name="ver_agir" value="NAO"> NÃO - Gerar ação </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione o setor que pertence a área do desvio: <span class="required">*</span></label>
+                <span class="form-subtext">Mesmo que seja um VER E AGIR, informe a gerência do desvio.</span>
+                <select class="form-control" name="gerencia">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="PEDAGOGIA">Pedagogia</option>
+                    <option value="SECRETARIA">Secretaria</option>
+                     <option value="INSTRUTOR">Instrutor(a)</option>
+                     <option value="ALUNO">Aluno</option>
+                     <option value="VIGILANTE">Vigilante</option>
+                     <option value="Lanchonete">Lanchonete</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Qual foi a ação realizada ou proposta? <span class="required">*</span></label>
+                <input type="text" class="form-control" name="acao_proposta">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Responsável pela Tratativa: <span class="required">*</span></label>
+                <div class="radio-group" style="flex-direction: column; gap: 10px;">
+                  
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Selecione o nome do responsável do RDI - Senai : <span class="required">*</span></label>
+                <span class="form-subtext">Lista de empregados conforme headcount em vigor.</span>
+                <select class="form-control" name="nome_responsavel">
+                    <option value="" disabled selected>Selecione...</option>
+                    <option value="JOAO_SILVA">Joyce</option>
+                    <option value="MARIA_SOUZA">Joana</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Data sugerida para conclusão: <span class="required">*</span></label>
+                <span class="form-subtext">A data poderá sofrer alterações conforme definições do responsável da ação.</span>
+                <input type="date" class="form-control" name="data_conclusao" placeholder="dd/mm/yyyy">
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Evidências do registro</label>
+                <span class="form-subtext">Inserir imagens, arquivos, evidências pertinentes ao desvio registrado.</span>
+                <div class="file-upload-area" onclick="document.getElementById('fileInput').click()">
+                    <div class="upload-icon">📷</div>
+                    <div class="upload-text">Solte os arquivos aqui ou Explorar</div>
+                    <input type="file" id="fileInput" multiple style="display: none;">
+                </div>
+
+            </div>
+
+            <div class="checkbox-container">
+                <input type="checkbox" id="copia" name="copia">
+                <label for="copia">Envie-me uma cópia de minhas respostas.</label>
+            </div>
+
+            <button type="submit" class="btn-submit">Enviar</button>
+            <div style="margin-top: 15px; font-size: 0.8rem; color: #666;">
+                <a href="#" style="color: #004080; text-decoration: none;">Política de privacidade</a> | <a href="#" style="color: #004080; text-decoration: none;">Relatar violação</a>
+            </div>
+
+        </form>
+    </div>
+</div>
+<footer>
+    <p>&copy; 2026 Sistema de Gestão de Segurança Escolar e Empresarial</p>
+</footer>
+
+</body>
+</html>
